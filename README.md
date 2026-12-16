@@ -1,11 +1,11 @@
 # Audit Logs · Archer to OSCAL
 
-**[Download the final demo ZIP](final-demo/Audit-Logs-Final.zip?raw=1)** · [Speaking guide](final-demo/Presenter-notes.pdf) · [Excel mapping](final-demo/Archer-to-OSCAL.xlsx?raw=1)
+**[Download the final demo ZIP](final-demo/Audit-Logs-Final.zip?raw=1)** · [Speaking guide](final-demo/Presenter-notes.pdf) · [Excel mapping](final-demo/Archer-to-OSCAL.xlsx?raw=1) · [CSV](final-demo/Archer-to-OSCAL.csv?raw=1)
 
-Extract the ZIP and open **Present.html** in a browser. Share that window and keep the speaking guide beside you. The walkthrough runs offline.
+Extract the ZIP and open **Present.html** in a browser. Share that window and keep the speaking guide beside you. The separate speaking guide covers all seven screens. The walkthrough runs offline.
 
-1. **Workflow and mapping** — Start with the [Archer workflow](final-demo/Archer-workflow.txt). Follow eight source fields to their OSCAL models and element paths.
-2. **System and control selection** — Open the [consumer SSP](final-demo/oscal/system-security-plan.json). Follow the [Profile](final-demo/oscal/profile.json) to the [Catalog](final-demo/oscal/catalog.json) to see which control the example selects.
+1. **Workflow and mapping** — Start with the [Archer workflow](final-demo/Archer-workflow.txt). Follow scope, assignment and assessment. In **Mapping**, choose a group and click a field to see its exact JSON line. The 30 entries cover source fields, links, proposed placements and pending details.
+2. **System and control selection** — Select **How the files connect** for the diagram. Open the [consumer SSP](final-demo/oscal/system-security-plan.json). Follow the [Profile](final-demo/oscal/profile.json) to the [Catalog](final-demo/oscal/catalog.json) to see which control the example selects.
 3. **Two SSPs** — Compare assignment 7100 with the [provider SSP](final-demo/oscal/provider-ssp.json). The consumer’s reference to 8100 matches the provider’s assignment ID.
 4. **Review** — Confirm the field placement, baseline, responsibilities and evidence needed for assessment.
 

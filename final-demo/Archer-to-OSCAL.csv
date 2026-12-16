@@ -1,0 +1,31 @@
+﻿Archer field or mapping source,OSCAL model,OSCAL element path
+AUTHORIZATION_PACKAGE_NAME,Consumer SSP,system-security-plan.system-characteristics.system-name
+AUTHORIZATION_PACKAGE_NAME (title),Consumer SSP,system-security-plan.metadata.title
+Package CONTENT_ID (proposed),Consumer SSP,"system-security-plan.system-characteristics.props[name=""archer-package-id""].value"
+System identifier (example),Consumer SSP,system-security-plan.system-characteristics.system-ids[0].id
+Profile link (OSCAL),Consumer SSP,system-security-plan.import-profile.href
+BASELINE_RECOMMENDATION,Profile,"profile.metadata.props[name=""baseline-recommendation""].value"
+CONTROL_SET_VERSION_NUMBER,Profile,"profile.metadata.props[name=""control-set-version""].value"
+CONTROL_SET_VERSION_NUMBER,Consumer SSP,"system-security-plan.system-characteristics.props[name=""control-set-version-number""].value"
+BASELINE_VERSION_COMBO_TEXT,Catalog,"catalog.controls[0].props[name=""baseline-version-combo-text""].value"
+Related standard name (proposed),Catalog,"catalog.controls[0].props[name=""related-standard-name""].value"
+STANDARD_ID,Catalog,"catalog.controls[0].props[name=""standard-id""].value"
+Standard CONTENT_ID (example),Catalog,"catalog.controls[0].props[name=""archer-content-id""].value"
+CONTROL_NUMBER (label),Catalog,"catalog.controls[0].props[name=""label""].value"
+Control name (example),Catalog,catalog.controls[0].title
+Catalog control ID (generated),Catalog,catalog.controls[0].id
+Requirement text (pending),Catalog,catalog.controls[0].parts[0].prose
+Catalog link (OSCAL),Profile,profile.imports[0].href
+Control selection (OSCAL),Profile,profile.imports[0].include-controls[0].with-ids[0]
+CONTROL_NUMBER (local ID),Consumer SSP,system-security-plan.control-implementation.implemented-requirements[0].control-id
+CONTENT_ID,Consumer SSP,"system-security-plan.control-implementation.implemented-requirements[0].props[name=""archer-content-id""].value"
+Related standard reference,Consumer SSP,"system-security-plan.control-implementation.implemented-requirements[0].props[name=""archer-control-standard-reference""].value"
+Implementation details (pending),Consumer SSP,system-security-plan.control-implementation.implemented-requirements[0].remarks
+Implementing component (pending),Consumer SSP,system-security-plan.control-implementation.implemented-requirements[0].by-components[0].description
+CONTROL_TO_INHERIT,Consumer SSP,"system-security-plan.control-implementation.implemented-requirements[0].props[name=""control-to-inherit""].value"
+AUTHORIZATION_PACKAGE_NAME,Provider SSP,system-security-plan.system-characteristics.system-name
+Package CONTENT_ID (proposed),Provider SSP,"system-security-plan.system-characteristics.props[name=""archer-package-id""].value"
+CONTENT_ID,Provider SSP,"system-security-plan.control-implementation.implemented-requirements[0].props[name=""archer-content-id""].value"
+CONTROL_NUMBER (local ID),Provider SSP,system-security-plan.control-implementation.implemented-requirements[0].control-id
+Provider contribution (pending),Provider SSP,system-security-plan.control-implementation.implemented-requirements[0].by-components[0].description
+Profile link (OSCAL),Provider SSP,system-security-plan.import-profile.href
