@@ -1,0 +1,82 @@
+{
+  "system-security-plan": {
+    "uuid": "79721f58-5a11-5283-a724-40840bf3d937",
+    "metadata": {
+      "title": "Example consumer system",
+      "last-modified": "2026-12-16T15:45:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "remarks": "Fictional identifiers and system names. This example preserves an Archer assignment reference. Component implementation and assessment evidence are outside its scope."
+    },
+    "import-profile": {
+      "href": "references/profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "EXAMPLE-CONSUMER"
+        }
+      ],
+      "system-name": "Example consumer system",
+      "description": "The consumer side of a two-assignment example for Audit Logs.",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "0cfcedad-8d5a-5769-9b88-ed61928be8d0",
+            "title": "Illustrative assignment data",
+            "description": "The example contains a control number and fictional assignment identifiers."
+          }
+        ]
+      },
+      "status": {
+        "state": "other",
+        "remarks": "Operational status is unspecified in this example."
+      },
+      "authorization-boundary": {
+        "description": "The example represents one assignment. An authorization boundary has not been specified."
+      }
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "uuid": "fb04a4fe-85a9-51f1-85b4-b20217fc77e0",
+          "type": "this-system",
+          "title": "Example consumer system",
+          "description": "Required placeholder for the system described by this plan. No implementing service is identified.",
+          "status": {
+            "state": "other",
+            "remarks": "No operational status is asserted."
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "The control-to-inherit property preserves the provider assignment reference as JSON text. It does not establish which component implements the control.",
+      "implemented-requirements": [
+        {
+          "uuid": "78fdac53-761f-5c12-b552-3109661658c7",
+          "control-id": "audit-03.03.01",
+          "props": [
+            {
+              "name": "archer-content-id",
+              "ns": "urn:example:oscal-demo",
+              "value": "7100"
+            },
+            {
+              "name": "control-to-inherit",
+              "ns": "urn:example:oscal-demo",
+              "value": "[{\"ContentId\": 8100}]"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "b1fed6ca-5862-5ad9-88a7-089d34e8c1d1",
+              "component-uuid": "fb04a4fe-85a9-51f1-85b4-b20217fc77e0",
+              "description": "This entry identifies the system in scope. Its implementation details are unspecified."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

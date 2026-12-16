@@ -1,0 +1,77 @@
+{
+  "system-security-plan": {
+    "uuid": "9294e342-416b-5cb8-bfd9-bf17488d4556",
+    "metadata": {
+      "title": "Example provider system",
+      "last-modified": "2026-12-16T15:45:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "remarks": "Fictional identifiers and system names. This example preserves an Archer assignment reference. Component implementation and assessment evidence are outside its scope."
+    },
+    "import-profile": {
+      "href": "profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "EXAMPLE-PROVIDER"
+        }
+      ],
+      "system-name": "Example provider system",
+      "description": "The provider side of a two-assignment example for Audit Logs.",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "ca7bc86d-14f1-51d4-9775-afa728543f96",
+            "title": "Illustrative assignment data",
+            "description": "The example contains a control number and fictional assignment identifiers."
+          }
+        ]
+      },
+      "status": {
+        "state": "other",
+        "remarks": "Operational status is unspecified in this example."
+      },
+      "authorization-boundary": {
+        "description": "The example represents one assignment. An authorization boundary has not been specified."
+      }
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "uuid": "1205006c-4d23-59bb-842e-d23c5528ddb9",
+          "type": "this-system",
+          "title": "Example provider system",
+          "description": "Required placeholder for the system described by this plan. No implementing service is identified.",
+          "status": {
+            "state": "other",
+            "remarks": "No operational status is asserted."
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "The assignment ID identifies the record referenced by the consumer.",
+      "implemented-requirements": [
+        {
+          "uuid": "f9c40050-be43-5e5d-b70d-37a4335f4fca",
+          "control-id": "audit-03.03.01",
+          "props": [
+            {
+              "name": "archer-content-id",
+              "ns": "urn:example:oscal-demo",
+              "value": "8100"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "cbc268b9-30bf-5689-9147-9c83d6cf815b",
+              "component-uuid": "1205006c-4d23-59bb-842e-d23c5528ddb9",
+              "description": "This entry identifies the system in scope. Its implementation details are unspecified."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "uuid": "067f12cd-36fc-5acc-a3ed-e616dd7e0db3",
+    "metadata": {
+      "title": "Audit Logs | Example catalog",
+      "last-modified": "2026-12-16T15:45:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "remarks": "Local control identifier for a single assignment example. The label preserves the control number."
+    },
+    "controls": [
+      {
+        "id": "audit-03.03.01",
+        "title": "Audit Logs",
+        "props": [
+          {
+            "name": "label",
+            "value": "03.03.01"
+          }
+        ],
+        "parts": [
+          {
+            "name": "statement",
+            "id": "audit-03.03.01_smt",
+            "prose": "Audit Logs. Only the control label is reproduced in this example."
+          }
+        ]
+      }
+    ]
+  }
+}
