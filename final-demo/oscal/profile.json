@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "uuid": "65943298-0f01-5492-862f-774898ef43e9",
+    "metadata": {
+      "title": "Audit Logs | Selected control for review",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "mapping-example"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        },
+        {
+          "name": "baseline-recommendation",
+          "ns": "urn:example:oscal-demo",
+          "value": "Example baseline A"
+        },
+        {
+          "name": "control-set-version",
+          "ns": "urn:example:oscal-demo",
+          "value": "NIST SP 800-171 Rev. 2"
+        }
+      ],
+      "remarks": "This local example selects one control. Its sample baseline name and edition do not establish the approved baseline roster for either system."
+    },
+    "imports": [
+      {
+        "href": "catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "audit-03.03.01"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    }
+  }
+}

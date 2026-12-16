@@ -1,0 +1,112 @@
+{
+  "system-security-plan": {
+    "uuid": "1f36d03b-5961-5a21-8661-b1f9ac7b9755",
+    "metadata": {
+      "title": "Example consumer system",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "mapping-example"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "Names and record IDs are fictional. This plan illustrates one Archer allocation. Verify the baseline separately for each package. Service responsibilities and results remain unverified."
+    },
+    "import-profile": {
+      "href": "profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "EXAMPLE-CONSUMER"
+        }
+      ],
+      "system-name": "Example consumer system",
+      "description": "The consumer side of a two-assignment example for Audit Logs.",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "0cfcedad-8d5a-5769-9b88-ed61928be8d0",
+            "title": "Illustrative assignment data",
+            "description": "The example contains a control number and fictional assignment identifiers."
+          }
+        ]
+      },
+      "status": {
+        "state": "other",
+        "remarks": "Operational status is unspecified in this example."
+      },
+      "authorization-boundary": {
+        "description": "The example represents one assignment. An authorization boundary has not been specified."
+      },
+      "props": [
+        {
+          "name": "archer-package-id",
+          "ns": "urn:example:oscal-demo",
+          "value": "7000"
+        },
+        {
+          "name": "control-set-version-number",
+          "ns": "urn:example:oscal-demo",
+          "value": "NIST SP 800-171 Rev. 2"
+        }
+      ]
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "uuid": "84bf6623-ecde-5d04-a71b-1166b56cdf85",
+          "type": "this-system",
+          "title": "Example consumer system",
+          "description": "Required placeholder for the system described by this plan. No implementing service is identified.",
+          "status": {
+            "state": "other",
+            "remarks": "No operational status is asserted."
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "The control-to-inherit property preserves the provider assignment reference as JSON text. It does not establish which component implements the control.",
+      "implemented-requirements": [
+        {
+          "uuid": "54e4cbf7-594e-5783-ab74-2845969fafb6",
+          "control-id": "audit-03.03.01",
+          "props": [
+            {
+              "name": "archer-content-id",
+              "ns": "urn:example:oscal-demo",
+              "value": "7100"
+            },
+            {
+              "name": "control-to-inherit",
+              "ns": "urn:example:oscal-demo",
+              "value": "[{\"ContentId\":8100}]"
+            },
+            {
+              "name": "archer-control-standard-reference",
+              "ns": "urn:example:oscal-demo",
+              "value": "[{\"ContentId\":9001}]"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "e435c850-44b1-56bc-a81a-8a60bb12767e",
+              "component-uuid": "84bf6623-ecde-5d04-a71b-1166b56cdf85",
+              "description": "[Pending] Confirm the implementing component and the responsibility assigned to this system."
+            }
+          ],
+          "remarks": "[Pending] Verify the consumer’s local duties and any shared responsibility."
+        }
+      ]
+    }
+  }
+}

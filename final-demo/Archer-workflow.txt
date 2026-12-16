@@ -1,0 +1,35 @@
+ARCHER WORKFLOW
+
+Authorization Package
+        ↓
+Baseline Recommendation + Control Set Version
+        ↓
+Baseline Version Combo Text
+        ↓
+Applicable Control Standards
+        ↓
+Allocated Controls
+        ├── Local Implementation Details
+        └── Control to Inherit
+                  ↓
+            Provider Assignment
+                  ↓
+            Provider Responsibilities
+
+ASSESSMENT AND FOLLOW-UP
+
+Assessment Plan
+        ↓
+Assessment Execution
+        ↓
+Assessment Results
+        ├── Satisfied → Continued Monitoring
+        └── Finding → Risk Evaluation
+                            ├── Risk Acceptance Review
+                            └── Corrective Action, if required
+                                      ↓
+                                    POA&M
+                                      ↓
+                              Remediation and Retest
+                                      ↓
+                            Closure or Further Action

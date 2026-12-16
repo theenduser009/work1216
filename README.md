@@ -1,3 +1,21 @@
+# Audit Logs · Archer to OSCAL
+
+**[Download the final demo ZIP](final-demo/Audit-Logs-Final.zip?raw=1)** · [Speaking guide](final-demo/Presenter-notes.pdf) · [Excel mapping](final-demo/Archer-to-OSCAL.xlsx?raw=1)
+
+Extract the ZIP and open **Present.html** in a browser. Share that window and keep the speaking guide beside you. The walkthrough runs offline.
+
+1. **Workflow and mapping** — Start with the [Archer workflow](final-demo/Archer-workflow.txt). Follow eight source fields to their OSCAL models and element paths.
+2. **System and control selection** — Open the [consumer SSP](final-demo/oscal/system-security-plan.json). Follow the [Profile](final-demo/oscal/profile.json) to the [Catalog](final-demo/oscal/catalog.json) to see which control the example selects.
+3. **Two SSPs** — Compare assignment 7100 with the [provider SSP](final-demo/oscal/provider-ssp.json). The consumer’s reference to 8100 matches the provider’s assignment ID.
+4. **Review** — Confirm the field placement, baseline, responsibilities and evidence needed for assessment.
+
+This example uses fictional names and IDs. The provider reference is an Archer ID in a custom property. The four JSON documents illustrate the mapping through the assignment match. Assessment, remediation and retesting appear only in the workflow overview.
+
+[Browse the final demo files](final-demo/)
+
+<details>
+<summary>Earlier examples and reference files</summary>
+
 # Audit Logs in an OSCAL System Security Plan
 
 **[Open the simple Excel mapping](mapping-review/Archer-to-OSCAL.xlsx)** · [Download the meeting kit](mapping-review/Audit-Logs-Mapping-Review.zip) · [Read the workflow](mapping-review/Workflow.txt)
@@ -27,3 +45,5 @@ The assignment reference is an extension property. A reader can recover the prov
 The example uses OSCAL 1.2.3. The system component, scope descriptions, status placeholders, local catalog and profile supply the document structure. The catalog carries the control label only. The Excel sheet lists each Archer field, the OSCAL model and the element path. Both plans use the same System Security Plan model.
 
 **Question for review** — What further evidence should be supplied before representing this assignment as native OSCAL component inheritance?
+
+</details>

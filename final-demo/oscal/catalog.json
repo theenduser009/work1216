@@ -1,0 +1,63 @@
+{
+  "catalog": {
+    "uuid": "626c1775-d6fc-54a5-bc20-ba83abbc6793",
+    "metadata": {
+      "title": "Audit Logs | One-control review catalog",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "mapping-example"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "This sample keeps the source control label. STD-01 is a masked standard reference. The combination text is an example for discussion. Verify the versioned standard and approved control ID before operational use."
+    },
+    "controls": [
+      {
+        "id": "audit-03.03.01",
+        "title": "Audit Logs",
+        "props": [
+          {
+            "name": "label",
+            "value": "03.03.01"
+          },
+          {
+            "name": "standard-id",
+            "ns": "urn:example:oscal-demo",
+            "value": "STD-01"
+          },
+          {
+            "name": "related-standard-name",
+            "ns": "urn:example:oscal-demo",
+            "value": "Log Retention"
+          },
+          {
+            "name": "baseline-version-combo-text",
+            "ns": "urn:example:oscal-demo",
+            "value": "Example baseline A | NIST SP 800-171 Rev. 2"
+          },
+          {
+            "name": "archer-content-id",
+            "ns": "urn:example:oscal-demo",
+            "value": "9001"
+          }
+        ],
+        "parts": [
+          {
+            "name": "statement",
+            "id": "audit-03.03.01_smt",
+            "prose": "[Pending] Obtain the approved requirement wording for this edition. Only the source label is reproduced."
+          }
+        ]
+      }
+    ]
+  }
+}

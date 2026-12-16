@@ -1,0 +1,97 @@
+{
+  "system-security-plan": {
+    "uuid": "9ac76851-9f2b-5574-98be-1a861f790508",
+    "metadata": {
+      "title": "Example provider system",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "mapping-example"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "Names and record IDs are fictional. This plan illustrates one Archer allocation. Verify the baseline separately for each package. Service responsibilities and results remain unverified."
+    },
+    "import-profile": {
+      "href": "profile.json"
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "EXAMPLE-PROVIDER"
+        }
+      ],
+      "system-name": "Example provider system",
+      "description": "The provider side of a two-assignment example for Audit Logs.",
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": "ca7bc86d-14f1-51d4-9775-afa728543f96",
+            "title": "Illustrative assignment data",
+            "description": "The example contains a control number and fictional assignment identifiers."
+          }
+        ]
+      },
+      "status": {
+        "state": "other",
+        "remarks": "Operational status is unspecified in this example."
+      },
+      "authorization-boundary": {
+        "description": "The example represents one assignment. An authorization boundary has not been specified."
+      },
+      "props": [
+        {
+          "name": "archer-package-id",
+          "ns": "urn:example:oscal-demo",
+          "value": "8000"
+        }
+      ]
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "uuid": "0f2381ef-c50a-5567-b87d-30e734a572c2",
+          "type": "this-system",
+          "title": "Example provider system",
+          "description": "Required placeholder for the system described by this plan. No implementing service is identified.",
+          "status": {
+            "state": "other",
+            "remarks": "No operational status is asserted."
+          }
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": "The assignment ID identifies the record referenced by the consumer.",
+      "implemented-requirements": [
+        {
+          "uuid": "bfe9a186-4f19-53e0-b2ea-8b32fbca4cd4",
+          "control-id": "audit-03.03.01",
+          "props": [
+            {
+              "name": "archer-content-id",
+              "ns": "urn:example:oscal-demo",
+              "value": "8100"
+            }
+          ],
+          "by-components": [
+            {
+              "uuid": "daf21fe5-a161-57e3-9cea-862323901c7e",
+              "component-uuid": "0f2381ef-c50a-5567-b87d-30e734a572c2",
+              "description": "[Pending] Confirm the implementing component and the responsibility assigned to this system."
+            }
+          ],
+          "remarks": "[Pending] Verify the provider’s specific contribution and limits."
+        }
+      ]
+    }
+  }
+}
