@@ -1,0 +1,82 @@
+AUDIT LOGS  |  FOLLOW ONE CONTROL FROM ARCHER INTO OSCAL
+=======================================================
+
+Where does each field belong? What still needs evidence?
+Start in Archer-to-OSCAL.xlsx, on Walkthrough. The same field IDs appear
+in Walkthrough.html. Use Next in Guided mode, or choose All fields to
+inspect any of the 51 entries. Numbers in square brackets below are map IDs.
+
+ONE CONTROL, TWO SYSTEMS
+------------------------
+
+SYSTEM PACKAGE  [01]
+Example consumer system
+  |
+  |  Which rules are expected?
+  v
+PROFILE  [06, 07]                         CATALOG  [09, 10]
+Baseline        Example baseline A         Standard     Log Retention
+Control set     NIST SP 800-171 Rev. 2     Sample code  STD-01
+  |                                         |
+  +--------------- compare -----------------+
+                    |
+                    v
+BASELINE VERSION COMBO TEXT
+Example baseline A | NIST SP 800-171 Rev. 2
+  |
+  |  The tag helps find candidate standards.
+  |  Confirm the edition, the standard and the approved roster.
+  v
+PROFILE SELECTION  [18]
+The sample explicitly selects audit-03.03.01 from the local Catalog.
+  |
+  |  Which control was actually assigned to this system?
+  v
+CONSUMER SYSTEM SECURITY PLAN (SSP)  [19, 20, 22, 24]
+Audit Logs 03.03.01   /   Assignment 7100   /   Local duties pending
+  |
+  +---- Control to Inherit points to 8100 -------------------+
+  |                                                          |
+  |                                              PROVIDER SSP  [27, 29]
+  |                                              Own assignment 8100
+  |                                              Contribution pending
+  |
+  |  Verify the division of work and evidence for both systems.
+  v
+ASSESSMENT PLAN  [32]                                PROPOSED
+What should the assessor test? Confirm objective, method and review cycle.
+  |
+  |  Perform the assessment and collect evidence.
+  v
+ASSESSMENT RESULTS  [38, 40]                         TEMPLATE ONLY
+What did the assessor observe? Which evidence supports the conclusion?
+  |
+  +---- Satisfied ........... Retain evidence and continue monitoring.
+  |
+  +---- Gap confirmed ...... Evaluate risk and decide how to respond.
+                                |
+                                |  If corrective work is required
+                                v
+                      PLAN OF ACTION AND MILESTONES  [44]
+                      TEMPLATE ONLY
+                      Verify issue, affected assignments and risk.
+                      Assign owner and dates. Track milestones.
+                                |
+                                v
+                      Retest, record evidence and decide on closure.
+                      If unresolved, keep the follow-up open.
+
+READ THE RECORDS CAREFULLY
+--------------------------
+The shared control ID tells us both plans refer to Audit Logs.
+The number 8100 tells us which provider record the consumer references.
+It is a record reference. The teams must still confirm the service,
+what it provides, what remains local and whether the control works.
+
+The baseline, control ID and standard code are examples for review. The
+control-set edition describes the security standard. OSCAL 1.2.3 describes
+the file format. A plan version describes the document itself.
+
+The five files in oscal/ illustrate the mapping. The two files in templates/
+are JSON worksheets with nulls. Do not load them as issued OSCAL documents.
+No test, finding, corrective action, retest or closure is asserted.

@@ -1,0 +1,96 @@
+{
+  "assessment-results": {
+    "uuid": "296f128d-ff4f-5bb8-a7b2-d203f2e6e241",
+    "metadata": {
+      "title": "TEMPLATE ONLY | Assessment results",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "template-only"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "Do not import as an issued OSCAL document. Nulls mark unverified values. No test, finding, risk, remediation or closure is asserted. Remove unused optional sections before validation."
+    },
+    "import-ap": {
+      "href": "../oscal/assessment-plan.json"
+    },
+    "results": [
+      {
+        "uuid": null,
+        "title": null,
+        "description": null,
+        "start": null,
+        "end": null,
+        "reviewed-controls": {
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": null
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": null,
+            "description": null,
+            "methods": [
+              null
+            ],
+            "collected": null,
+            "relevant-evidence": [
+              {
+                "href": null,
+                "description": null
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": null,
+            "title": null,
+            "description": null,
+            "target": {
+              "type": null,
+              "target-id": null,
+              "status": {
+                "state": null
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": null
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": null
+              }
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "uuid": null,
+            "title": null,
+            "description": null,
+            "statement": null,
+            "status": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "assessment-plan": {
+    "uuid": "b99813b0-0bdc-58be-b294-cac275e2e8d7",
+    "metadata": {
+      "title": "Audit Logs | Proposed assessment scope",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "proposed-plan"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "For discussion only. Confirm the actual engagement, assigned assessor, approved objective, methods and dates. This draft does not document an assessment event."
+    },
+    "import-ssp": {
+      "href": "system-security-plan.json"
+    },
+    "reviewed-controls": {
+      "description": "Proposed scope for a one-control review. Confirm the approved scope with the reviewer.",
+      "control-selections": [
+        {
+          "include-controls": [
+            {
+              "control-id": "audit-03.03.01"
+            }
+          ]
+        }
+      ]
+    },
+    "tasks": [
+      {
+        "uuid": "eefaf12d-f17e-5b2e-be52-b6e6a2fdc0f5",
+        "type": "action",
+        "title": "Confirm the responsibility for Audit Logs",
+        "description": "[Proposed] Ask both teams to identify their duties. Agree on the objective, method, period and evidence before testing."
+      }
+    ]
+  }
+}

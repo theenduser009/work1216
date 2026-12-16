@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Archer to OSCAL · Field walkthrough</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e45;--slate:#476078;--sea:#00695e;--mint:#e0f4ef;--line:#d6e1e7;--paper:white}
+body{margin:0;background:#eef3f6;color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
+h1,h2,h3,p,pre{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:transparent;font-weight:650}
+button:disabled{opacity:.44;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #da8328;outline-offset:2px}
+header{background:#142e45;color:white;border-bottom:3px solid #60c7b8}
+.wrap{width:min(1320px,95%);margin:auto}
+header .wrap,.between,.inline,.pair,.actions,.tabs{display:flex;align-items:center;gap:10px}
+header .wrap,.between{justify-content:space-between}
+header .wrap{min-height:69px;padding:9px 0}
+h1{font-size:22px;letter-spacing:-.5px}h1 span{color:#71d4c3;margin:0 4px}
+header p{font-size:13px;color:#d0dfe9}
+header small{font-weight:600;font-size:13px;background:#203f57;color:#d2f3ec;border-radius:30px;padding:6px 13px;white-space:nowrap}
+main.wrap{display:grid;grid-template-columns:minmax(270px,29%) minmax(0,1fr);gap:17px;margin:17px auto}
+aside,article{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 18px #14304d06;min-width:0}
+aside{display:flex;flex-direction:column;height:calc(100vh - 108px);position:sticky;top:12px;min-height:365px}
+.chooser{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.tabs{background:#edf2f5;border-radius:9px;padding:4px;gap:4px}
+.tabs button{flex:1;font-size:14px;border-radius:6px;color:var(--slate);padding:6px 2px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 4px #142e4524}
+input{border:1px solid #b6c8d2;width:100%;border-radius:7px;padding:7px 10px;margin-top:10px;font-size:14px}
+input::placeholder{color:#566b80}
+nav{overflow-y:auto;padding:3px 11px 14px;scrollbar-width:thin}
+nav h3,.label{font-size:11.5px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:var(--slate)}
+nav h3{padding:13px 10px 5px}
+nav button{display:flex;gap:9px;width:100%;align-items:baseline;padding:8px 10px;text-align:left;line-height:1.34;font-size:14px;border-radius:7px;border-left:3px solid transparent;font-weight:550;overflow-wrap:anywhere}
+nav button span{font-weight:600;color:#527084;font-size:12px;font-variant-numeric:tabular-nums}
+nav button:hover{background:#f1f6f7}
+nav button[aria-current=step]{background:var(--mint);color:#075b52;border-left-color:#008477;font-weight:700}
+article{padding:clamp(16px,2vw,28px);align-self:start}
+.actions{gap:7px}
+.actions button{padding:7px 13px;border-radius:8px;border:1px solid #c8d6df;font-size:14px}
+.actions button:hover:not(:disabled){background:#e7f1f5}
+.actions #next{background:var(--sea);color:white;border-color:var(--sea)}
+.actions #next:hover:not(:disabled){background:#004f47}
+#top>div:first-child{min-width:0}.actions{flex:none}#progress{font-size:13px;font-weight:650;color:var(--slate)}
+#stage{font-weight:700;font-size:14px;color:var(--sea)}
+#top{border-bottom:1px solid var(--line);padding-bottom:13px}
+.pair{gap:15px;margin:20px 0;align-items:flex-start}
+.pair section{flex:1;min-width:0}
+.arrow{font-size:25px;color:#058273;line-height:1.2;margin-top:16px}
+h2{font-size:clamp(19px,1.8vw,25px);line-height:1.18;letter-spacing:-.45px;margin-top:5px}
+h2,#note,code,pre,#value,nav h3,#stage{overflow-wrap:anywhere}
+.detail{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.2fr);border:1px solid var(--line);border-radius:11px;background:#f8fbfc}
+.detail section{padding:14px 17px;min-width:0}
+.detail section+section{border-left:1px solid var(--line)}
+#value{margin-top:6px;font-size:17px;font-weight:650;white-space:pre-wrap;max-height:125px;overflow:auto}
+#note{margin-top:5px;font-size:14px;color:#334e65}
+.pill{display:inline-block;color:#215473;background:#e0eff9;border-radius:6px;font-size:12px;padding:3px 8px;font-weight:750}
+#status[data-status="Source label"]{background:var(--mint);color:var(--sea)}
+#status[data-status="Masked"]{background:#e8e8f2;color:#484568}
+#status[data-status="Proposed"],#status[data-status="Placeholder"]{background:#fff0d5;color:#844308}
+#kind{font-size:11px;letter-spacing:0;text-transform:none;color:#2b5971;background:#e7eff3;vertical-align:middle}
+#kind[data-kind="Extension"]{background:#ede9fc;color:#53417c}
+.path{margin:16px 0}
+code,pre{font:14px/1.48 ui-monospace,SFMono-Regular,Consolas,monospace}
+#path{display:block;margin-top:4px;color:#193c55}
+.sample{border-radius:11px;background:#142e45;overflow:hidden;color:#f3f8ff}
+.sample .between{background:#203f57;padding:9px 16px;color:#d1efeb;flex-wrap:wrap;gap:3px 10px}
+.sample .label{color:#d1efeb}
+.sample code{font-size:13px;color:white}
+pre{white-space:pre-wrap;padding:14px 17px;max-height:220px;overflow:auto}
+mark{background:#ffdf93;color:#1d3444;border-radius:3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#empty{padding:20px 10px;color:var(--slate)}
+[hidden]{display:none!important}
+@media(max-height:740px) and (min-width:801px){
+header .wrap{min-height:55px;padding:6px 0}
+header p{font-size:12px}h1{font-size:20px}
+main.wrap{margin:10px auto;gap:12px}aside{height:calc(100vh - 85px)}
+article{padding:15px 19px}.pair,.path{margin:12px 0}#top{padding-bottom:9px}
+.detail section{padding:10px 13px}pre{padding:10px 14px;max-height:148px}
+}
+@media(max-width:800px){
+main.wrap{display:block;margin:10px auto}.wrap{width:95%}
+aside{height:auto;min-height:0;position:static;margin-bottom:10px}
+.chooser{padding:9px;display:flex;gap:9px;align-items:center}
+.tabs{min-width:50%}input{margin-top:0;min-width:0}
+nav{max-height:156px}nav button{padding:6px 9px}
+h1{font-size:20px}header small{display:none}
+#top{gap:8px;flex-wrap:wrap}.pair{margin:15px 0;gap:8px}
+}
+@media(max-width:540px){
+.detail{display:block}.detail section+section{border-left:none;border-top:1px solid var(--line)}
+.pair{display:block}.pair section+span{display:none}.pair section:last-child{margin-top:13px}
+.actions button{padding:6px 10px}.tabs button{font-size:13px}
+.chooser{display:block}.chooser input{margin-top:7px}
+nav{max-height:124px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><h1>Archer <span>→</span> OSCAL</h1>
+<p>Choose an Archer field to see where it appears in the example JSON.</p></div>
+<small>Offline field walkthrough</small></div></header>
+<main class="wrap">
+<aside aria-label="Field selection">
+<div class="chooser">
+<div role="group" class="tabs" aria-label="Fields to show">
+<button id="guided" aria-pressed="true">Guided</button>
+<button id="all" aria-pressed="false">All fields</button></div>
+<input type="search" id="search" aria-label="Find a field in the current list" placeholder="Find a field">
+</div>
+<nav id="list" aria-label="Archer fields by stage"></nav>
+<p id="empty" hidden>No matching fields. Try a shorter search or select All fields.</p>
+</aside>
+<article id="detail" aria-label="Selected field">
+<div class="between" id="top">
+<div><div id="stage"></div><div id="progress" aria-live="polite"></div></div>
+<div class="actions"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</div>
+<div class="pair">
+<section><div class="label">Archer field</div><h2 id="source"></h2></section>
+<span class="arrow" aria-hidden="true">→</span>
+<section><div class="label">OSCAL model &nbsp;<span id="kind" class="pill"></span></div><h2 id="model"></h2></section>
+</div>
+<div class="detail">
+<section><div class="label">Selected value</div><p id="value"></p></section>
+<section><span class="pill" id="status"></span><p id="note"></p></section>
+</div>
+<section class="path"><h3 class="label">Full JSON path</h3><code id="path"></code></section>
+<section class="sample"><div class="between"><h3 class="label">JSON excerpt</h3><code id="file"></code></div>
+<pre tabindex="0"><span id="before"></span><mark id="match"></mark><span id="after"></span></pre></section>
+</article>
+</main>
+<script type="application/json" id="data">[{"id": "01", "stage": "01  System", "source": "Package name", "model": "Consumer SSP", "path": "system-security-plan.system-characteristics.system-name", "file": "oscal/system-security-plan.json", "value": "Example consumer system", "status": "Masked", "kind": "Native", "note": "Start with the system under review. We replaced its name and retained its relationship to the provider.", "focus": true, "excerpt": ["{\n  \"system-name\": ", "\"Example consumer system\"", "\n}"]}, {"id": "02", "stage": "01  System", "source": "Package name → title", "model": "Consumer SSP", "path": "system-security-plan.metadata.title", "file": "oscal/system-security-plan.json", "value": "Example consumer system", "status": "Masked", "kind": "Native", "note": "The package name also supplies the document title.", "focus": false, "excerpt": ["{\n  \"title\": ", "\"Example consumer system\"", "\n}"]}, {"id": "03", "stage": "01  System", "source": "Package record ID", "model": "Consumer SSP", "path": "system-security-plan.system-characteristics.props[0].value", "file": "oscal/system-security-plan.json", "value": "7000", "status": "Masked", "kind": "Extension", "note": "Proposed trace field for the owning package. Keep it separate from the business system ID, plan UUID and assignment ID.", "focus": false, "excerpt": ["{\n  \"name\": \"archer-package-id\",\n  \"value\": ", "\"7000\"", "\n}"]}, {"id": "04", "stage": "01  System", "source": "System identifier", "model": "Consumer SSP", "path": "system-security-plan.system-characteristics.system-ids[0].id", "file": "oscal/system-security-plan.json", "value": "EXAMPLE-CONSUMER", "status": "Masked", "kind": "Native", "note": "A system can have an identifier independent of the package record. Confirm the authoritative field and identifier scheme.", "focus": false, "excerpt": ["{\n  \"id\": ", "\"EXAMPLE-CONSUMER\"", "\n}"]}, {"id": "05", "stage": "01  System", "source": "Applicable profile", "model": "Consumer SSP", "path": "system-security-plan.import-profile.href", "file": "oscal/system-security-plan.json", "value": "profile.json", "status": "Example", "kind": "Native", "note": "This file reference opens the local Profile. Verify the approved baseline for each system separately.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"profile.json\"", "\n}"]}, {"id": "06", "stage": "02  Baseline", "source": "Baseline recommendation", "model": "Profile", "path": "profile.metadata.props[2].value", "file": "oscal/profile.json", "value": "Example baseline A", "status": "Masked", "kind": "Extension", "note": "This alias records the recommended baseline. The control selection is a separate decision.", "focus": true, "excerpt": ["{\n  \"name\": \"baseline-recommendation\",\n  \"value\": ", "\"Example baseline A\"", "\n}"]}, {"id": "07", "stage": "02  Baseline", "source": "Control set version", "model": "Profile", "path": "profile.metadata.props[3].value", "file": "oscal/profile.json", "value": "NIST SP 800-171 Rev. 2", "status": "Source label", "kind": "Extension", "note": "This is the edition of the control set. The plan version and OSCAL format version have different meanings.", "focus": true, "excerpt": ["{\n  \"name\": \"control-set-version\",\n  \"value\": ", "\"NIST SP 800-171 Rev. 2\"", "\n}"]}, {"id": "08", "stage": "02  Baseline", "source": "Control set on package", "model": "Consumer SSP", "path": "system-security-plan.system-characteristics.props[1].value", "file": "oscal/system-security-plan.json", "value": "NIST SP 800-171 Rev. 2", "status": "Source label", "kind": "Extension", "note": "The package also carries the control set version. Check it against the Profile.", "focus": false, "excerpt": ["{\n  \"name\": \"control-set-version-number\",\n  \"value\": ", "\"NIST SP 800-171 Rev. 2\"", "\n}"]}, {"id": "09", "stage": "02  Baseline", "source": "Baseline version combo text", "model": "Catalog", "path": "catalog.controls[0].props[3].value", "file": "oscal/catalog.json", "value": "Example baseline A | NIST SP 800-171 Rev. 2", "status": "Example", "kind": "Extension", "note": "Example of a standard tagged for a baseline and edition. Compare the original tag with the baseline and edition. A matching tag alone cannot prove allocation.", "focus": true, "excerpt": ["{\n  \"name\": \"baseline-version-combo-text\",\n  \"value\": ", "\"Example baseline A | NIST SP 800-171 Rev. 2\"", "\n}"]}, {"id": "10", "stage": "03  Standard", "source": "Related control standard", "model": "Catalog", "path": "catalog.controls[0].props[2].value", "file": "oscal/catalog.json", "value": "Log Retention", "status": "Source label", "kind": "Extension", "note": "Log Retention is the related standard in the walkthrough. This example keeps its name separately from the Audit Logs label. Confirm this placement.", "focus": true, "excerpt": ["{\n  \"name\": \"related-standard-name\",\n  \"value\": ", "\"Log Retention\"", "\n}"]}, {"id": "11", "stage": "03  Standard", "source": "Standard ID", "model": "Catalog", "path": "catalog.controls[0].props[1].value", "file": "oscal/catalog.json", "value": "STD-01", "status": "Masked", "kind": "Extension", "note": "STD-01 stands for the standard identifier. Check its edition before matching to a catalog control.", "focus": false, "excerpt": ["{\n  \"name\": \"standard-id\",\n  \"value\": ", "\"STD-01\"", "\n}"]}, {"id": "12", "stage": "03  Standard", "source": "Standard record ID", "model": "Catalog", "path": "catalog.controls[0].props[4].value", "file": "oscal/catalog.json", "value": "9001", "status": "Masked", "kind": "Extension", "note": "9001 is the example record ID in the standard reference. Keep this distinct from the business code STD-01.", "focus": false, "excerpt": ["{\n  \"name\": \"archer-content-id\",\n  \"value\": ", "\"9001\"", "\n}"]}, {"id": "13", "stage": "03  Standard", "source": "Control label", "model": "Catalog", "path": "catalog.controls[0].props[0].value", "file": "oscal/catalog.json", "value": "03.03.01", "status": "Source label", "kind": "Native", "note": "The label retains the displayed control number. It can repeat in many packages.", "focus": false, "excerpt": ["{\n  \"name\": \"label\",\n  \"value\": ", "\"03.03.01\"", "\n}"]}, {"id": "14", "stage": "03  Standard", "source": "Control name", "model": "Catalog", "path": "catalog.controls[0].title", "file": "oscal/catalog.json", "value": "Audit Logs", "status": "Source label", "kind": "Native", "note": "The sample catalog uses the source display name Audit Logs. Validate the approved catalog title independently.", "focus": false, "excerpt": ["{\n  \"title\": ", "\"Audit Logs\"", "\n}"]}, {"id": "15", "stage": "03  Standard", "source": "Control ID in catalog", "model": "Catalog", "path": "catalog.controls[0].id", "file": "oscal/catalog.json", "value": "audit-03.03.01", "status": "Example", "kind": "Native", "note": "The sample uses a local OSCAL token. Confirm the crosswalk to the approved catalog edition before using this ID.", "focus": false, "excerpt": ["{\n  \"id\": ", "\"audit-03.03.01\"", "\n}"]}, {"id": "16", "stage": "03  Standard", "source": "Approved requirement text", "model": "Catalog", "path": "catalog.controls[0].parts[0].prose", "file": "oscal/catalog.json", "value": "[Pending] Obtain the approved requirement wording for this edition. Only the source label is reproduced.", "status": "Placeholder", "kind": "Native", "note": "Obtain the authoritative wording before relying on this control for assessment.", "focus": false, "excerpt": ["{\n  \"prose\": ", "\"[Pending] Obtain the approved requirement wording for this edition. Only the source label is reproduced.\"", "\n}"]}, {"id": "17", "stage": "03  Standard", "source": "Catalog selected", "model": "Profile", "path": "profile.imports[0].href", "file": "oscal/profile.json", "value": "catalog.json", "status": "Example", "kind": "Native", "note": "Both example plans point to one Profile. Its import opens the local example catalog.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"catalog.json\"", "\n}"]}, {"id": "18", "stage": "03  Standard", "source": "Control selected by profile", "model": "Profile", "path": "profile.imports[0].include-controls[0].with-ids[0]", "file": "oscal/profile.json", "value": "audit-03.03.01", "status": "Example", "kind": "Native", "note": "This explicit selection resolves to the local catalog control. The real selection rule and complete roster need confirmation.", "focus": true, "excerpt": ["[\n  ", "\"audit-03.03.01\"", "\n]"]}, {"id": "19", "stage": "04  Assignment", "source": "Allocated control number", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].control-id", "file": "oscal/system-security-plan.json", "value": "audit-03.03.01", "status": "Example", "kind": "Native", "note": "The local ID matches the Profile selection. The configured source is the control number. Confirm the real catalog ID for this edition.", "focus": true, "excerpt": ["{\n  \"control-id\": ", "\"audit-03.03.01\"", "\n}"]}, {"id": "20", "stage": "04  Assignment", "source": "Allocated control ID", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].props[0].value", "file": "oscal/system-security-plan.json", "value": "7100", "status": "Masked", "kind": "Extension", "note": "The consumer’s assignment is 7100. Look up the package and the assignment together. One allocation gives one implemented requirement.", "focus": true, "excerpt": ["{\n  \"name\": \"archer-content-id\",\n  \"value\": ", "\"7100\"", "\n}"]}, {"id": "21", "stage": "04  Assignment", "source": "Related standard reference", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].props[2].value", "file": "oscal/system-security-plan.json", "value": "[{\"ContentId\":9001}]", "status": "Masked", "kind": "Extension", "note": "The source reference is kept as JSON text. The example points to standard record 9001. Confirm this route against the related standard and edition.", "focus": false, "excerpt": ["{\n  \"name\": \"archer-control-standard-reference\",\n  \"value\": ", "\"[{\\\"ContentId\\\":9001}]\"", "\n}"]}, {"id": "22", "stage": "04  Assignment", "source": "Local implementation details", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].remarks", "file": "oscal/system-security-plan.json", "value": "[Pending] Verify the consumer’s local duties and any shared responsibility.", "status": "Placeholder", "kind": "Native", "note": "Preserve local implementation text here when available. The draft has no verified account of the consumer’s work.", "focus": true, "excerpt": ["{\n  \"remarks\": ", "\"[Pending] Verify the consumer’s local duties and any shared responsibility.\"", "\n}"]}, {"id": "23", "stage": "04  Assignment", "source": "Implementing component", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].by-components[0].description", "file": "oscal/system-security-plan.json", "value": "[Pending] Confirm the implementing component and the responsibility assigned to this system.", "status": "Placeholder", "kind": "Native", "note": "The component currently identifies the system itself. Link an actual service before asserting what the component does.", "focus": false, "excerpt": ["{\n  \"description\": ", "\"[Pending] Confirm the implementing component and the responsibility assigned to this system.\"", "\n}"]}, {"id": "24", "stage": "05  Provider", "source": "Control to inherit", "model": "Consumer SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].props[1].value", "file": "oscal/system-security-plan.json", "value": "[{\"ContentId\":8100}]", "status": "Masked", "kind": "Extension", "note": "Read ContentId inside the stored JSON text. It points to provider assignment 8100. The provider still needs to confirm its work.", "focus": true, "excerpt": ["{\n  \"name\": \"control-to-inherit\",\n  \"value\": ", "\"[{\\\"ContentId\\\":8100}]\"", "\n}"]}, {"id": "25", "stage": "05  Provider", "source": "Provider package name", "model": "Provider SSP", "path": "system-security-plan.system-characteristics.system-name", "file": "oscal/provider-ssp.json", "value": "Example provider system", "status": "Masked", "kind": "Native", "note": "The referenced assignment belongs to a separate system with its own plan.", "focus": false, "excerpt": ["{\n  \"system-name\": ", "\"Example provider system\"", "\n}"]}, {"id": "26", "stage": "05  Provider", "source": "Provider package record ID", "model": "Provider SSP", "path": "system-security-plan.system-characteristics.props[0].value", "file": "oscal/provider-ssp.json", "value": "8000", "status": "Masked", "kind": "Extension", "note": "Proposed package trace field. 8000 identifies the package and 8100 identifies its assignment.", "focus": false, "excerpt": ["{\n  \"name\": \"archer-package-id\",\n  \"value\": ", "\"8000\"", "\n}"]}, {"id": "27", "stage": "05  Provider", "source": "Provider assignment ID", "model": "Provider SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].props[0].value", "file": "oscal/provider-ssp.json", "value": "8100", "status": "Masked", "kind": "Extension", "note": "8100 is this record’s own ID. It matches the number in the consumer reference. The record numbers are fictional replacements.", "focus": true, "excerpt": ["{\n  \"name\": \"archer-content-id\",\n  \"value\": ", "\"8100\"", "\n}"]}, {"id": "28", "stage": "05  Provider", "source": "Provider control number", "model": "Provider SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].control-id", "file": "oscal/provider-ssp.json", "value": "audit-03.03.01", "status": "Example", "kind": "Native", "note": "Both plans use the same local control ID. Use the actual provider assignment ID to determine which record is referenced.", "focus": false, "excerpt": ["{\n  \"control-id\": ", "\"audit-03.03.01\"", "\n}"]}, {"id": "29", "stage": "05  Provider", "source": "Provider contribution", "model": "Provider SSP", "path": "system-security-plan.control-implementation.implemented-requirements[0].by-components[0].description", "file": "oscal/provider-ssp.json", "value": "[Pending] Confirm the implementing component and the responsibility assigned to this system.", "status": "Placeholder", "kind": "Native", "note": "Ask for the service and the work it provides. The provider must identify what it offers before the consumer can cite that contribution.", "focus": true, "excerpt": ["{\n  \"description\": ", "\"[Pending] Confirm the implementing component and the responsibility assigned to this system.\"", "\n}"]}, {"id": "30", "stage": "05  Provider", "source": "Provider profile", "model": "Provider SSP", "path": "system-security-plan.import-profile.href", "file": "oscal/provider-ssp.json", "value": "profile.json", "status": "Example", "kind": "Native", "note": "Using the same profile keeps the example small. Confirm the provider’s own profile and revision independently.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"profile.json\"", "\n}"]}, {"id": "31", "stage": "06  Assessment", "source": "Plan for this system", "model": "Assessment Plan", "path": "assessment-plan.import-ssp.href", "file": "oscal/assessment-plan.json", "value": "system-security-plan.json", "status": "Proposed", "kind": "Native", "note": "A plan points to the SSP it will assess. Confirm the exact engagement and document revision. This file illustrates the link.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"system-security-plan.json\"", "\n}"]}, {"id": "32", "stage": "06  Assessment", "source": "Proposed test scope", "model": "Assessment Plan", "path": "assessment-plan.reviewed-controls.control-selections[0].include-controls[0].control-id", "file": "oscal/assessment-plan.json", "value": "audit-03.03.01", "status": "Proposed", "kind": "Native", "note": "Confirm which control and assessment cycle the assessor intends to review. No test is recorded.", "focus": true, "excerpt": ["{\n  \"control-id\": ", "\"audit-03.03.01\"", "\n}"]}, {"id": "33", "stage": "06  Assessment", "source": "Proposed review activity", "model": "Assessment Plan", "path": "assessment-plan.tasks[0].description", "file": "oscal/assessment-plan.json", "value": "[Proposed] Ask both teams to identify their duties. Agree on the objective, method, period and evidence before testing.", "status": "Proposed", "kind": "Native", "note": "Agree on the objective, method, assessor, evidence and review period. This task is a discussion prompt.", "focus": false, "excerpt": ["{\n  \"description\": ", "\"[Proposed] Ask both teams to identify their duties. Agree on the objective, method, period and evidence before testing.\"", "\n}"]}, {"id": "34", "stage": "07  Results", "source": "Governing assessment plan", "model": "Assessment Results", "path": "assessment-results.import-ap.href", "file": "templates/assessment-results.template.json", "value": "../oscal/assessment-plan.json", "status": "Example", "kind": "Native", "note": "The template points to a sample plan. Verify the plan actually used for the review cycle before linking results.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"../oscal/assessment-plan.json\"", "\n}"]}, {"id": "35", "stage": "07  Results", "source": "Assessment start", "model": "Assessment Results", "path": "assessment-results.results[0].start", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "No confirmed collection start. An issued assessment result needs an actual timestamp.", "focus": false, "excerpt": ["{\n  \"start\": ", "null", "\n}"]}, {"id": "36", "stage": "07  Results", "source": "Control actually assessed", "model": "Assessment Results", "path": "assessment-results.results[0].reviewed-controls.control-selections[0].include-controls[0].control-id", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Check the completed work before identifying which controls were assessed.", "focus": false, "excerpt": ["{\n  \"control-id\": ", "null", "\n}"]}, {"id": "37", "stage": "07  Results", "source": "Test method", "model": "Assessment Results", "path": "assessment-results.results[0].observations[0].methods[0]", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Confirm how the assessor gathered evidence and when. No assessment method was inferred.", "focus": false, "excerpt": ["[\n  ", "null", "\n]"]}, {"id": "38", "stage": "07  Results", "source": "Evidence reference", "model": "Assessment Results", "path": "assessment-results.results[0].observations[0].relevant-evidence[0].href", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Request the evidence actually used in this assessment and a reference the reviewer is allowed to follow.", "focus": true, "excerpt": ["{\n  \"href\": ", "null", "\n}"]}, {"id": "39", "stage": "07  Results", "source": "Assessment objective or statement", "model": "Assessment Results", "path": "assessment-results.results[0].findings[0].target.target-id", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "A verified finding must identify the objective or statement tested. A control number alone cannot identify it.", "focus": false, "excerpt": ["{\n  \"target-id\": ", "null", "\n}"]}, {"id": "40", "stage": "07  Results", "source": "Finding status", "model": "Assessment Results", "path": "assessment-results.results[0].findings[0].target.status.state", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Check the assessor update first and the overall status only if the update is blank. Require a verified finding and target before translating a status.", "focus": true, "excerpt": ["{\n  \"state\": ", "null", "\n}"]}, {"id": "41", "stage": "07  Results", "source": "Finding to observation", "model": "Assessment Results", "path": "assessment-results.results[0].findings[0].related-observations[0].observation-uuid", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Use a verified observation UUID to connect the finding to its evidence.", "focus": false, "excerpt": ["{\n  \"observation-uuid\": ", "null", "\n}"]}, {"id": "42", "stage": "07  Results", "source": "Finding to risk", "model": "Assessment Results", "path": "assessment-results.results[0].findings[0].related-risks[0].risk-uuid", "file": "templates/assessment-results.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Link the risk only if the assessment actually identifies one.", "focus": false, "excerpt": ["{\n  \"risk-uuid\": ", "null", "\n}"]}, {"id": "43", "stage": "08  Follow-up", "source": "Affected system", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.import-ssp.href", "file": "templates/plan-of-action-and-milestones.template.json", "value": "../oscal/system-security-plan.json", "status": "Example", "kind": "Native", "note": "A POA\u0026M can point to the system plan. This sample reference does not establish an issue.", "focus": false, "excerpt": ["{\n  \"href\": ", "\"../oscal/system-security-plan.json\"", "\n}"]}, {"id": "44", "stage": "08  Follow-up", "source": "Corrective action item", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.poam-items[0].title", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Plan of Action and Milestones (POA\u0026M). Check for an actual issue tied to this package and assignment before creating an item.", "focus": true, "excerpt": ["{\n  \"title\": ", "null", "\n}"]}, {"id": "45", "stage": "08  Follow-up", "source": "Related allocated controls", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.poam-items[0].props[0].value", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Extension", "note": "Proposed extension for the issue’s exact target assignments. A package can have many assignments and a single issue can affect several.", "focus": false, "excerpt": ["{\n  \"name\": \"related-allocated-controls\",\n  \"value\": ", "null", "\n}"]}, {"id": "46", "stage": "08  Follow-up", "source": "Related finding", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.poam-items[0].related-findings[0].finding-uuid", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Verify the finding-to-item relationship. Include the corresponding finding in the POA\u0026M and preserve its identity.", "focus": false, "excerpt": ["{\n  \"finding-uuid\": ", "null", "\n}"]}, {"id": "47", "stage": "08  Follow-up", "source": "Related risk", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.poam-items[0].related-risks[0].risk-uuid", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Resolve this reference to the correct risk before attaching remediation tasks.", "focus": false, "excerpt": ["{\n  \"risk-uuid\": ", "null", "\n}"]}, {"id": "48", "stage": "08  Follow-up", "source": "Milestone", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.risks[0].remediations[0].tasks[0].title", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Link the task to the correct remediation for the risk. A date or matching title cannot establish ownership.", "focus": false, "excerpt": ["{\n  \"title\": ", "null", "\n}"]}, {"id": "49", "stage": "08  Follow-up", "source": "Action owner", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.risks[0].remediations[0].tasks[0].responsible-roles[0].party-uuids[0]", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Resolve the role and the assigned party before naming an owner.", "focus": false, "excerpt": ["[\n  ", "null", "\n]"]}, {"id": "50", "stage": "08  Follow-up", "source": "Milestone due date", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.risks[0].remediations[0].tasks[0].timing.on-date.date", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "A planned date does not demonstrate that work was completed. Require retest evidence before closure.", "focus": false, "excerpt": ["{\n  \"date\": ", "null", "\n}"]}, {"id": "51", "stage": "08  Follow-up", "source": "Risk disposition", "model": "POA\u0026M", "path": "plan-of-action-and-milestones.risks[0].status", "file": "templates/plan-of-action-and-milestones.template.json", "value": null, "status": "Placeholder", "kind": "Native", "note": "Verify the decision and the retest record. Do not infer closure from a planned milestone.", "focus": false, "excerpt": ["{\n  \"status\": ", "null", "\n}"]}]</script>
+<script>
+'use strict'
+const rows = JSON.parse(document.getElementById('data').textContent)
+const el = id => document.getElementById(id)
+const set = (id, text) => { el(id).textContent = text }
+let guided = rows.some(row => row.focus)
+let selection, visible = [], buttons = []
+const count = rows.filter(row => row.focus).length
+el('guided').disabled = !count
+set('guided', 'Guided (' + count + ')')
+set('all', 'All fields (' + rows.length + ')')
+function display(row) {
+  selection = row
+  const index = visible.indexOf(row)
+  el('empty').hidden = !!row
+  el('detail').hidden = !row
+  if (!row) return
+  buttons.forEach((b,i) => {
+    if (i === index) b.setAttribute('aria-current', 'step')
+    else b.removeAttribute('aria-current')
+  })
+  const list = el('list')
+  const a = buttons[index].getBoundingClientRect()
+  const b = list.getBoundingClientRect()
+  if (a.top < b.top || a.bottom > b.bottom) list.scrollTop += a.top - b.top - list.clientHeight / 3
+  set('progress', 'Field ' + (index+1) + ' of ' + visible.length + ' · ID ' + row.id)
+  el('prev').disabled = index === 0
+  el('next').disabled = index === visible.length - 1
+  for (const key of ['source','model','stage','note','status','path','file','kind']) set(key,row[key])
+  el('kind').dataset.kind = row.kind
+  el('status').dataset.status = row.status
+  set('value', typeof row.value === 'string' && row.value.length ? row.value : JSON.stringify(row.value, null, 2))
+  set('before',row.excerpt[0])
+  set('match',row.excerpt[1])
+  set('after',row.excerpt[2])
+  el('match').parentNode.scrollTop = 0
+  el('value').scrollTop = 0
+}
+function rebuild() {
+  el('guided').setAttribute('aria-pressed',String(guided))
+  el('all').setAttribute('aria-pressed',String(!guided))
+  const query = el('search').value.trim().toLowerCase()
+  const grouped = new Map()
+  for (const row of rows) {
+    if (guided && !row.focus) continue
+    if (![row.id,row.source,row.model,row.stage,row.path,row.status,row.kind].join(' ').toLowerCase().includes(query)) continue
+    if (!grouped.has(row.stage)) grouped.set(row.stage,[])
+    grouped.get(row.stage).push(row)
+  }
+  visible = []
+  buttons = []
+  el('list').replaceChildren()
+  for (const [stage,group] of grouped) {
+    const heading = document.createElement('h3')
+    heading.textContent = stage
+    el('list').append(heading)
+    for (const row of group) {
+      const b = document.createElement('button')
+      const id = document.createElement('span')
+      id.textContent = row.id
+      b.append(id, document.createTextNode(row.source))
+      b.addEventListener('click', () => display(row))
+      el('list').append(b)
+      buttons.push(b)
+      visible.push(row)
+    }
+  }
+  display(visible.includes(selection) ? selection : visible[0])
+}
+el('search').addEventListener('input',rebuild)
+el('guided').onclick = () => { guided = true; el('search').value = ''; rebuild() }
+el('all').onclick = () => { guided = false; el('search').value = ''; rebuild() }
+el('prev').onclick = () => display(visible[visible.indexOf(selection)-1])
+el('next').onclick = () => display(visible[visible.indexOf(selection)+1])
+rebuild()
+</script></body></html>

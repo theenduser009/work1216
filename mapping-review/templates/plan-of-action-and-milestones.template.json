@@ -1,0 +1,103 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "e8620172-d700-5c89-9479-85368e3d1fdc",
+    "metadata": {
+      "title": "TEMPLATE ONLY | Plan of Action and Milestones",
+      "last-modified": "2026-12-16T18:22:00Z",
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "review-state",
+          "ns": "urn:example:oscal-demo",
+          "value": "template-only"
+        },
+        {
+          "name": "operational-use",
+          "ns": "urn:example:oscal-demo",
+          "value": "false"
+        }
+      ],
+      "remarks": "Do not import as an issued OSCAL document. Nulls mark unverified values. No test, finding, risk, remediation or closure is asserted. Remove unused optional sections before validation."
+    },
+    "import-ssp": {
+      "href": "../oscal/system-security-plan.json"
+    },
+    "findings": [
+      {
+        "uuid": null,
+        "title": null,
+        "description": null,
+        "target": {
+          "type": null,
+          "target-id": null,
+          "status": {
+            "state": null
+          }
+        }
+      }
+    ],
+    "risks": [
+      {
+        "uuid": null,
+        "title": null,
+        "description": null,
+        "statement": null,
+        "status": null,
+        "deadline": null,
+        "remediations": [
+          {
+            "uuid": null,
+            "lifecycle": null,
+            "title": null,
+            "description": null,
+            "tasks": [
+              {
+                "uuid": null,
+                "type": null,
+                "title": null,
+                "timing": {
+                  "on-date": {
+                    "date": null
+                  }
+                },
+                "responsible-roles": [
+                  {
+                    "role-id": null,
+                    "party-uuids": [
+                      null
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "poam-items": [
+      {
+        "uuid": null,
+        "title": null,
+        "description": null,
+        "props": [
+          {
+            "name": "related-allocated-controls",
+            "ns": "urn:example:oscal-demo",
+            "value": null
+          }
+        ],
+        "related-findings": [
+          {
+            "finding-uuid": null
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": null
+          }
+        ]
+      }
+    ]
+  }
+}

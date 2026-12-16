@@ -1,0 +1,68 @@
+AUDIT LOGS  |  PRESENTER NOTES                                    5 MINUTES
+Keep this file on your screen. Share the workbook or the offline walkthrough.
+
+BEFORE THE MEETING
+Extract the full folder. Open Archer-to-OSCAL.xlsx on Walkthrough. Open
+Walkthrough.html in a browser beside it. Use Guided for the main story.
+Read the field IDs in the first column or left menu. They stay the same
+when you switch to All fields. To see the precise paths in Excel, open
+Field map. Use Review notes for value status and Properties for names.
+
+1   INTRODUCE THE REVIEW
+SHOW    Excel > Walkthrough, rows 5–9.
+SAY     “We’re asking you to review where each Archer field belongs in OSCAL.
+        We chose one Audit Logs assignment so we can follow it from the
+        system package to the point where an assessor needs evidence.
+        Names and record numbers are fictional. Please flag any field you
+        would place differently.”
+
+2   WHY SHOULD THE CONTROL APPLY?
+SHOW    In Walkthrough.html, choose Guided. Use Next through IDs 01, 06,
+        07, 09 and 10. Point to the highlighted value at each stop.
+SAY     “First we identify the system. The package tells us its recommended
+        baseline and the edition of the control set. The standard has a
+        combination field that helps us look for a match. This example
+        uses a fictional baseline and Revision 2. The related standard
+        here is Log Retention.”
+ASK     “Do these source labels belong in the Profile and Catalog as
+        properties? Which approved list should settle actual membership?”
+
+3   WHICH RECORD WAS ASSIGNED?
+SHOW    Select 18, 19, 20 and 22. In Excel these are rows 10–13.
+SAY     “The sample Profile selects one catalog control. The same control ID
+        appears in this system’s security plan. That tells us which rule
+        we are discussing. Assignment 7100 identifies this system’s own
+        record. Its implementation still needs confirmation.”
+ASK     “Which source should describe what the local team actually does?”
+
+4   WHICH OTHER SYSTEM IS INVOLVED?
+SHOW    Select 24 and pause on ContentId 8100. Click 27 and point to 8100
+        again. Then click 29. In Excel use rows 14–16.
+SAY     “The consumer relies on another system. In the first plan, 8100
+        tells us which assignment to look for. In the provider’s plan,
+        8100 is that record’s own number. We can locate the record. The
+        two teams still need to confirm what work each one performs.”
+ASK     “Which service supplies the shared work, and how should we link
+        the provider’s contribution to the consumer in standard OSCAL?”
+
+5   WHAT WOULD AN ASSESSOR DO NEXT?
+SHOW    Select 32, 38, 40 and 44. In Excel use rows 17–20.
+SAY     “The plan proposes what to assess. The results should record what
+        was observed and what evidence supports the conclusion. If a
+        confirmed issue requires corrective work, we track the owner and
+        milestones in a Plan of Action and Milestones. Null means this
+        review has no verified value. No assessment outcome is implied.”
+ASK     “What evidence would connect this exact assignment to the review
+        cycle and, if needed, a corrective action?”
+
+6   CLOSE WITH A DECISION
+SHOW    Excel > Decisions. Record who will verify each open point.
+SAY     “For each open item, let’s agree on the source, the right OSCAL
+        destination and who will verify the result in a current export.”
+
+IF ASKED ABOUT THE CHECKS
+The Catalog, Profile, both plans for the systems and the proposed assessment
+plan passed OSCAL 1.2.3 schema and command-line checks. The test Profile
+resolved to the selected sample control. The results and POA&M templates
+contain deliberate blanks. A format check cannot confirm implementation,
+the approved baseline, an assessment outcome or actual control performance.
