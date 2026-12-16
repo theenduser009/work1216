@@ -1,8 +1,8 @@
 # Audit Logs in an OSCAL System Security Plan
 
-**[Start with the complete mapping review](mapping-review/)** · [Download the meeting kit](mapping-review/Audit-Logs-Mapping-Review.zip) · [Read the workflow](mapping-review/Workflow.txt)
+**[Open the simple Excel mapping](mapping-review/Archer-to-OSCAL.xlsx)** · [Download the meeting kit](mapping-review/Audit-Logs-Mapping-Review.zip) · [Read the workflow](mapping-review/Workflow.txt)
 
-The mapping review follows one assignment through 16 guided steps and 51 field mappings. It includes two security plans, a proposed assessment plan and blank results and remediation templates.
+Use the single sheet for the demo. The [full review folder](mapping-review/) includes the JSON files and offline walkthrough.
 
 ## Earlier two-plan example
 

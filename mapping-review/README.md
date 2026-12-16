@@ -4,10 +4,9 @@
 
 ## Present the example
 
-1. Extract the ZIP. Open **Archer-to-OSCAL.xlsx** on the **Walkthrough** sheet. Read across from each Archer field to its OSCAL model and destination.
-2. Open **Walkthrough.html** in a browser. Click **Next** in **Guided** mode to walk through 16 fields. Choose **All fields** to search all 51 mappings and inspect the JSON excerpts. The viewer runs offline.
-3. Pause on field **24**, then select **27**. The consumer assignment 7100 points to 8100. The provider has 8100 as its own assignment ID. Ask each team to confirm what it does for Audit Logs.
-4. Use **Decisions** in the workbook to record which source, model and field the reviewers accept. Keep the speaking notes off the shared screen.
+Open [Archer-to-OSCAL.xlsx](Archer-to-OSCAL.xlsx). The single sheet shows eight Archer fields, their OSCAL models and their JSON paths. Read rows 2–6 for the package, baseline and standard. Use rows 7–9 for the control number, assignment ID and provider reference.
+
+For questions about an individual value, extract the ZIP and open **Walkthrough.html**. The offline viewer includes additional examples and proposed fields.
 
 ## Inspect the files
 

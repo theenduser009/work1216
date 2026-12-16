@@ -2,14 +2,12 @@ AUDIT LOGS  |  PRESENTER NOTES                                    5 MINUTES
 Keep this file on your screen. Share the workbook or the offline walkthrough.
 
 BEFORE THE MEETING
-Extract the full folder. Open Archer-to-OSCAL.xlsx on Walkthrough. Open
-Walkthrough.html in a browser beside it. Use Guided for the main story.
-Read the field IDs in the first column or left menu. They stay the same
-when you switch to All fields. To see the precise paths in Excel, open
-Field map. Use Review notes for value status and Properties for names.
+Open Archer-to-OSCAL.xlsx on Field mapping. Read across the three columns.
+If someone asks to see the JSON, open Walkthrough.html and use the IDs
+below in the left menu.
 
 1   INTRODUCE THE REVIEW
-SHOW    Excel > Walkthrough, rows 5–9.
+SHOW    Excel > Field mapping, rows 2–3.
 SAY     “We’re asking you to review where each Archer field belongs in OSCAL.
         We chose one Audit Logs assignment so we can follow it from the
         system package to the point where an assessor needs evidence.
@@ -17,8 +15,7 @@ SAY     “We’re asking you to review where each Archer field belongs in OSCAL
         would place differently.”
 
 2   WHY SHOULD THE CONTROL APPLY?
-SHOW    In Walkthrough.html, choose Guided. Use Next through IDs 01, 06,
-        07, 09 and 10. Point to the highlighted value at each stop.
+SHOW    Show Excel rows 3–6 for the baseline, edition and standard.
 SAY     “First we identify the system. The package tells us its recommended
         baseline and the edition of the control set. The standard has a
         combination field that helps us look for a match. This example
@@ -28,7 +25,7 @@ ASK     “Do these source labels belong in the Profile and Catalog as
         properties? Which approved list should settle actual membership?”
 
 3   WHICH RECORD WAS ASSIGNED?
-SHOW    Select 18, 19, 20 and 22. In Excel these are rows 10–13.
+SHOW    Show Excel rows 7 and 8. Compare CONTROL_NUMBER and CONTENT_ID.
 SAY     “The sample Profile selects one catalog control. The same control ID
         appears in this system’s security plan. That tells us which rule
         we are discussing. Assignment 7100 identifies this system’s own
@@ -36,8 +33,8 @@ SAY     “The sample Profile selects one catalog control. The same control ID
 ASK     “Which source should describe what the local team actually does?”
 
 4   WHICH OTHER SYSTEM IS INVOLVED?
-SHOW    Select 24 and pause on ContentId 8100. Click 27 and point to 8100
-        again. Then click 29. In Excel use rows 14–16.
+SHOW    Show Excel rows 8 and 9. If needed, open Walkthrough.html and
+        compare 8100 in fields 24 and 27.
 SAY     “The consumer relies on another system. In the first plan, 8100
         tells us which assignment to look for. In the provider’s plan,
         8100 is that record’s own number. We can locate the record. The
@@ -46,7 +43,7 @@ ASK     “Which service supplies the shared work, and how should we link
         the provider’s contribution to the consumer in standard OSCAL?”
 
 5   WHAT WOULD AN ASSESSOR DO NEXT?
-SHOW    Select 32, 38, 40 and 44. In Excel use rows 17–20.
+SHOW    If asked about next steps, use fields 32, 38, 40 and 44 in the viewer.
 SAY     “The plan proposes what to assess. The results should record what
         was observed and what evidence supports the conclusion. If a
         confirmed issue requires corrective work, we track the owner and
@@ -56,7 +53,7 @@ ASK     “What evidence would connect this exact assignment to the review
         cycle and, if needed, a corrective action?”
 
 6   CLOSE WITH A DECISION
-SHOW    Excel > Decisions. Record who will verify each open point.
+SHOW    Stay on the Excel sheet. Ask who will verify each open point.
 SAY     “For each open item, let’s agree on the source, the right OSCAL
         destination and who will verify the result in a current export.”
 

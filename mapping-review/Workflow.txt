@@ -2,9 +2,8 @@ AUDIT LOGS  |  FOLLOW ONE CONTROL FROM ARCHER INTO OSCAL
 =======================================================
 
 Where does each field belong? What still needs evidence?
-Start in Archer-to-OSCAL.xlsx, on Walkthrough. The same field IDs appear
-in Walkthrough.html. Use Next in Guided mode, or choose All fields to
-inspect any of the 51 entries. Numbers in square brackets below are map IDs.
+Open Archer-to-OSCAL.xlsx for the three-column field map.
+The bracketed IDs below refer only to the optional Walkthrough.html viewer.
 
 ONE CONTROL, TWO SYSTEMS
 ------------------------
