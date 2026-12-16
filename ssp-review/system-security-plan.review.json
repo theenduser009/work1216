@@ -1,0 +1,238 @@
+{
+  "system-security-plan": {
+    "uuid": null,
+    "metadata": {
+      "title": "Example consumer system",
+      "published": null,
+      "last-modified": null,
+      "version": "1.0",
+      "oscal-version": "1.2.3",
+      "revisions": [
+        {
+          "title": null,
+          "published": null,
+          "last-modified": null,
+          "version": null,
+          "oscal-version": null,
+          "links": [
+            {
+              "href": null,
+              "rel": null
+            }
+          ],
+          "remarks": null
+        }
+      ],
+      "roles": [
+        {
+          "id": null,
+          "title": null
+        }
+      ],
+      "parties": [
+        {
+          "uuid": null,
+          "type": null,
+          "name": null,
+          "member-of-organizations": [
+            null
+          ],
+          "short-name": null,
+          "links": [
+            {
+              "href": null,
+              "rel": null
+            }
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": null,
+          "party-uuids": [
+            null
+          ]
+        }
+      ]
+    },
+    "import-profile": {
+      "href": null
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "identifier-type": null,
+          "id": null
+        }
+      ],
+      "system-name": "Example consumer system",
+      "description": null,
+      "date-authorized": null,
+      "security-sensitivity-level": null,
+      "system-information": {
+        "information-types": [
+          {
+            "uuid": null,
+            "title": null,
+            "description": null,
+            "categorizations": [
+              {
+                "system": null,
+                "information-type-ids": [
+                  null
+                ]
+              }
+            ],
+            "confidentiality-impact": {
+              "base": null
+            },
+            "integrity-impact": {
+              "base": null,
+              "selected": null,
+              "adjustment-justification": null
+            },
+            "availability-impact": {
+              "base": null
+            }
+          }
+        ]
+      },
+      "security-impact-level": {
+        "security-objective-confidentiality": null,
+        "security-objective-integrity": null,
+        "security-objective-availability": null
+      },
+      "status": {
+        "state": null
+      },
+      "authorization-boundary": {
+        "description": null
+      },
+      "network-architecture": {
+        "description": null
+      },
+      "data-flow": {
+        "description": null
+      }
+    },
+    "system-implementation": {
+      "users": [
+        {
+          "uuid": null,
+          "title": null,
+          "description": null,
+          "role-ids": [
+            null
+          ],
+          "authorized-privileges": [
+            {
+              "title": null,
+              "functions-performed": [
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "uuid": null,
+          "type": null,
+          "title": null,
+          "description": null,
+          "status": {
+            "state": null
+          },
+          "responsible-roles": [
+            {
+              "role-id": null,
+              "party-uuids": [
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "inventory-items": [
+        {
+          "uuid": null,
+          "description": null,
+          "props": [
+            {
+              "name": null,
+              "value": null,
+              "class": null
+            }
+          ],
+          "implemented-components": [
+            {
+              "component-uuid": null,
+              "props": [
+                {
+                  "name": null,
+                  "value": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "control-implementation": {
+      "description": null,
+      "set-parameters": [
+        {
+          "param-id": null,
+          "values": [
+            null
+          ]
+        }
+      ],
+      "implemented-requirements": [
+        {
+          "uuid": null,
+          "control-id": "03.03.01",
+          "by-components": [
+            {
+              "component-uuid": null,
+              "uuid": null,
+              "description": null,
+              "implementation-status": {
+                "state": null
+              }
+            }
+          ],
+          "props": [
+            {
+              "name": "archer-content-id",
+              "ns": "urn:example:oscal-demo",
+              "value": "7100"
+            },
+            {
+              "name": "control-to-inherit",
+              "ns": "urn:example:oscal-demo",
+              "value": "[{\"ContentId\": 8100}]"
+            }
+          ],
+          "remarks": null
+        }
+      ]
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": null,
+          "title": null,
+          "rlinks": [
+            {
+              "href": null,
+              "media-type": null
+            }
+          ],
+          "description": null,
+          "remarks": null
+        }
+      ]
+    }
+  }
+}
