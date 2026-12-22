@@ -1,17 +1,24 @@
-Subject: Archer to OSCAL 1.2.3 review — progress and next steps
+Subject: Archer to OSCAL 1.2.3 – Implementation Review and Next Steps
 
-Hi team,
+Hi Team,
 
-We reviewed the Source One authorization package mappings against OSCAL 1.2.3. In development, we traced Archer control assignments into the System Security Plan (SSP). For Audit Logs, we could also follow the link from the system using a shared service to the system providing it.
+Following our discussion with the NIST OSCAL team, I revisited our existing Source One authorization package mappings against OSCAL version 1.2.3.
 
-The reviewer asked whether an assessor could follow that same control through testing and corrective action. Three questions remain open.
+We have implemented the foundational mappings for authorization packages, baseline recommendations, control allocations and inheritance relationships. During the discussion, the reviewer highlighted several areas requiring further validation and refinement.
 
-- Which controls were approved, and why were any added or removed?
-- What does each system component do, and which duties remain with the system using the shared service?
-- What evidence shows how the control was tested, and who owns any corrective action?
+- Baseline selection, approval and control tailoring.
+- Component-level and statement-level control implementation.
+- Inherited controls and shared responsibilities.
+- Assessment evidence, findings and remediation traceability.
+- Appropriate use of native OSCAL elements and extension properties.
+- Validation against OSCAL Metaschema constraints and interoperability requirements.
 
-The reviewer also flagged custom properties that other tools may ignore. In the attached workbook, filter column E to “Change to column C” for the 44 proposed path changes. A matching path still needs the right data. We haven’t changed the exporter.
+I have attached a simplified mapping spreadsheet comparing our current implementation with the recommended OSCAL 1.2.3 element paths. Column E identifies where mapping changes are recommended.
 
-Could the Archer team bring one sanitized package with two to five controls, including one inherited control, to our next session? We’ll compare it with a fresh export, check the evidence and agree on who will close each gap.
+As a next step, I propose working with the Archer SME to validate the business workflow using a representative, sanitized authorization package containing two to five controls, including an inherited control.
+
+This exercise will help us distinguish between source data limitations, mapping gaps and areas requiring further implementation.
+
+Please review the attached spreadsheet and share your feedback.
 
 Thanks,
