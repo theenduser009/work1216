@@ -1,12 +1,26 @@
 # Source One ATO · Archer to OSCAL 1.2.3
 
-[Download the one-tab Excel workbook](Archer-OSCAL-Classification.xlsx?raw=1) · [View or copy the CSV](Archer-OSCAL-Classification.csv)
+[Copy the team email](Team-Email.txt) · [Download the simple Excel sheet](ATO-Mapping-Simple.xlsx?raw=1)
+
+**Start with rows 2–15** in the simple sheet for the authorization workflow. The remaining rows are alphabetical. Filter column E to **Change to column C** to focus on the 44 proposed path changes.
+
+| Path check in column E | Rules | Action |
+|---|---:|---|
+| Match — no path change | 69 | Keep the path. Check column D for evidence or approval conditions. The recommended security category remains on hold until the impact ratings are confirmed. |
+| Change to column C | 44 | Review the proposed destination and confirm the source data before changing the mapping. |
+| Change to C if shared | 23 | Only use the property value path if the recipient needs this extension. Agree on its name and namespace first. |
+| Omit from OSCAL | 37 | Retain the field in Archer. |
+| Hold — review first | 2 | Confirm the governing baseline or overlay before selecting a path. |
+
+A match compares the path text only. It cannot validate the value, prove approval or resolve a reference. The first part of a path identifies the model.
+
+[Detailed Excel with property names and notes](Archer-OSCAL-Classification.xlsx?raw=1) · [View or copy the detailed CSV](Archer-OSCAL-Classification.csv)
 
 ## What the reviewer asked
 
 Could an assessor follow one control from the approved baseline to the exact component that implements it, see what was tested, and trace a failure to a responsible owner and a decision? The reviewer asked us to demonstrate that chain with a small, sanitized Archer export. She questioned whether a receiving tool could interpret the custom properties, distinguish a recommended baseline from the one actually adopted, and tell which parts of a control are inherited. She wanted to see where the source captures each decision and where more detail must be collected. A successful JSON import alone would leave those questions open.
 
-**Open Excel in its original order.** Start with the baseline in rows 147 and 177, the implementation in row 158, the provider link in row 179 and the controls selected for testing in row 90.
+**In the detailed workbook only, use its original order.** Start with the baseline in rows 147 and 177, the implementation in row 158, the provider link in row 179 and the controls selected for testing in row 90.
 
 ### Questions for the working session
 
@@ -24,7 +38,7 @@ These are paraphrases of the discussion. The proposed checks are follow-up work.
 
 **Bring to the next review** — one well-documented system with two to five controls, a sanitized source extract and the corresponding OSCAL documents. Preserve the relationships while replacing identifying values. Pick one control and show the source, output, evidence and unresolved questions side by side.
 
-## How to read the workbook
+## How to read the detailed workbook
 
 Read across from the field name to its current destination, proposed destination and recommended classification. Filter the last column to isolate export decisions. The workbook covers 175 rules and 172 distinct names, including four configuration settings. Three names have two roles each. Brackets `[]` mark a list.
 

@@ -1,0 +1,17 @@
+Subject: Archer to OSCAL 1.2.3 review — progress and next steps
+
+Hi team,
+
+We reviewed the Source One authorization package mappings against OSCAL 1.2.3. In development, we traced Archer control assignments into the System Security Plan (SSP). For Audit Logs, we could also follow the link from the system using a shared service to the system providing it.
+
+The reviewer asked whether an assessor could follow that same control through testing and corrective action. Three questions remain open.
+
+- Which controls were approved, and why were any added or removed?
+- What does each system component do, and which duties remain with the system using the shared service?
+- What evidence shows how the control was tested, and who owns any corrective action?
+
+The reviewer also flagged custom properties that other tools may ignore. In the attached workbook, filter column E to “Change to column C” for the 44 proposed path changes. A matching path still needs the right data. We haven’t changed the exporter.
+
+Could the Archer team bring one sanitized package with two to five controls, including one inherited control, to our next session? We’ll compare it with a fresh export, check the evidence and agree on who will close each gap.
+
+Thanks,
